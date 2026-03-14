@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the best local small businesses in your city. Find coffee shops, restaurants, boutiques, and more on CityGuide.">
+  <title>CityGuide - Explore Your City's Best Small Businesses</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏙️</div>
+        <span>CityGuide</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="header-search">
+        <span class="header-search-icon">🔍</span>
+        <input type="text" placeholder="Search businesses, categories..." aria-label="Search businesses">
+      </div>
+
+      <!-- Navigation -->
+      <nav class="header-nav">
+        <!-- Additional nav items can be added here -->
+      </nav>
+
+      <!-- Submit Button -->
+      <a href="submit_listing.html" class="submit-btn">
+        <span>➕</span>
+        <span>Submit Listing</span>
+      </a>
+
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero">
+    <h1>Explore Your City's Best Small Businesses</h1>
+    <p>Discover hidden gems, support local entrepreneurs, and find exactly what you need in your neighborhood.</p>
+    
+    <!-- Main Search -->
+    <div class="hero-search">
+      <span class="hero-search-icon">🔍</span>
+      <input type="text" placeholder="What are you looking for?" aria-label="Search businesses">
+    </div>
+  </section>
+
+  <!-- ============================================
+       CATEGORIES SECTION
+       ============================================ -->
+  <section class="categories">
+    <h2>Browse by Category</h2>
+    <div class="categories-grid">
+      <div class="category-item" data-category="Coffee Shop">
+        <div class="category-icon">☕</div>
+        <span class="category-name">Coffee</span>
+      </div>
+      <div class="category-item" data-category="Restaurant">
+        <div class="category-icon">🍽️</div>
+        <span class="category-name">Restaurants</span>
+      </div>
+      <div class="category-item" data-category="Retail">
+        <div class="category-icon">👗</div>
+        <span class="category-name">Retail</span>
+      </div>
+      <div class="category-item" data-category="Bookstore">
+        <div class="category-icon">📚</div>
+        <span class="category-name">Books</span>
+      </div>
+      <div class="category-item" data-category="Bakery">
+        <div class="category-icon">🥖</div>
+        <span class="category-name">Bakery</span>
+      </div>
+      <div class="category-item" data-category="Health & Fitness">
+        <div class="category-icon">🧘</div>
+        <span class="category-name">Fitness</span>
+      </div>
+      <div class="category-item" data-category="Garden & Home">
+        <div class="category-icon">🌿</div>
+        <span class="category-name">Garden</span>
+      </div>
+      <div class="category-item" data-category="Services">
+        <div class="category-icon">🔧</div>
+        <span class="category-name">Services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       NEWEST ADDITIONS SECTION
+       ============================================ -->
+  <section class="newest-additions">
+    <div class="section-header">
+      <h2>Newest Additions</h2>
+      <a href="#" class="view-all-link">
+        View All <span>→</span>
+      </a>
+    </div>
+    
+    <!-- Business Grid - Populated by JavaScript -->
+    <div class="business-grid">
+      <!-- Business cards will be inserted here by main.js -->
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- About Section -->
+        <div class="footer-section">
+          <h3>🏙️ CityGuide</h3>
+          <p>Connecting you with the best local small businesses in your city. Support local, shop small, and discover amazing places.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="submit_listing.html">Submit a Business</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-section">
+          <h3>Categories</h3>
+          <div class="footer-links">
+            <a href="#">Coffee Shops</a>
+            <a href="#">Restaurants</a>
+            <a href="#">Retail Stores</a>
+            <a href="#">Services</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+          <h3>Get in Touch</h3>
+          <div class="footer-links">
+            <a href="mailto:hello@cityguide.com">📧 hello@cityguide.com</a>
+            <a href="tel:+15551234567">📞 (555) 123-4567</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 CityGuide. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

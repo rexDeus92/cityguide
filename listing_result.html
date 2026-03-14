@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Business listing details on CityGuide">
+  <title>Business Listing - CityGuide</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏙️</div>
+        <span>CityGuide</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="header-search">
+        <span class="header-search-icon">🔍</span>
+        <input type="text" placeholder="Search businesses, categories..." aria-label="Search businesses">
+      </div>
+
+      <!-- Navigation -->
+      <nav class="header-nav">
+        <!-- Additional nav items can be added here -->
+      </nav>
+
+      <!-- Submit Button -->
+      <a href="submit_listing.html" class="submit-btn">
+        <span>➕</span>
+        <span>Submit Listing</span>
+      </a>
+
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================
+       LISTING HERO SECTION
+       ============================================ -->
+  <section class="listing-hero">
+    <img src="" alt="" class="listing-hero-image" id="hero-image">
+    <div class="listing-hero-content">
+      <h1 class="listing-title">Loading...</h1>
+      <span class="listing-category-badge">Loading category</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       LISTING MAIN CONTENT
+       ============================================ -->
+  <main class="listing-main">
+    <!-- Left Column: Business Details -->
+    <div class="listing-details">
+      <!-- Content will be populated by JavaScript -->
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Right Column: Sidebar -->
+    <aside class="listing-sidebar">
+      <!-- Content will be populated by JavaScript -->
+    </aside>
+  </main>
+
+  <!-- ============================================
+       RELATED BUSINESSES SECTION
+       ============================================ -->
+  <section class="newest-additions">
+    <div class="section-header">
+      <h2>You Might Also Like</h2>
+      <a href="index.html" class="view-all-link">
+        View All <span>→</span>
+      </a>
+    </div>
+    
+    <div class="business-grid" id="related-businesses">
+      <!-- Related businesses will be inserted here -->
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- About Section -->
+        <div class="footer-section">
+          <h3>🏙️ CityGuide</h3>
+          <p>Connecting you with the best local small businesses in your city. Support local, shop small, and discover amazing places.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="submit_listing.html">Submit a Business</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-section">
+          <h3>Categories</h3>
+          <div class="footer-links">
+            <a href="#">Coffee Shops</a>
+            <a href="#">Restaurants</a>
+            <a href="#">Retail Stores</a>
+            <a href="#">Services</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+          <h3>Get in Touch</h3>
+          <div class="footer-links">
+            <a href="mailto:hello@cityguide.com">📧 hello@cityguide.com</a>
+            <a href="tel:+15551234567">📞 (555) 123-4567</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 CityGuide. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Load related businesses after main content loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const currentId = parseInt(urlParams.get('id'));
+      
+      // Get businesses from same category
+      const currentBusiness = getBusinessById(currentId);
+      if (currentBusiness) {
+        const related = businessData
+          .filter(b => b.category === currentBusiness.category && b.id !== currentId)
+          .slice(0, 4);
+        
+        const container = document.getElementById('related-businesses');
+        if (container && related.length > 0) {
+          container.innerHTML = related.map(business => {
+            const stars = generateStars(business.rating);
+            return `
+              <a href="listing_result.html?id=${business.id}" class="business-card">
+                <img src="${business.image}" alt="${business.name}" class="business-card-image"
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 200%22><rect fill=%22%23E0E0E0%22 width=%22400%22 height=%22200%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2224%22>${business.categoryIcon} ${business.category}</text></svg>'">
+                <div class="business-card-content">
+                  <span class="business-card-category">${business.categoryIcon} ${business.category}</span>
+                  <h3>${business.name}</h3>
+                  <p class="business-card-address">📍 ${business.address}</p>
+                  <div class="business-card-rating">
+                    <span class="stars">${stars}</span>
+                    <span class="rating-count">(${business.reviewCount})</span>
+                  </div>
+                </div>
+              </a>
+            `;
+          }).join('');
+        } else if (container) {
+          container.innerHTML = '<p class="no-results" style="grid-column: 1 / -1;">No related businesses found.</p>';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
